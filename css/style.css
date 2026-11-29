@@ -1,0 +1,32 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    color: black;
+}
+
+header {
+    color: black;
+}
+
+main {
+    color: black;
+}
+
+.panel {
+    color: black;
+}
+
+@media (min-width: 768px) {
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .reflection {
+        grid-column: span 2;
+    }
+}
