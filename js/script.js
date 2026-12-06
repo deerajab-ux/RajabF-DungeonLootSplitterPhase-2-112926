@@ -1,4 +1,4 @@
-const loot = []
+const loot = [];
 
 const partyMembers = document.getElementById("partymembers");
 
@@ -36,19 +36,18 @@ const lootROws = document.getElementById("lootRows");
 
 function updateUI()
 {
-    
+    const members = Number(partyMembers.value);
     let partyValid = false; 
     let totalValue = 0;
     let perMember = 0;
     let lootRows = document.getElementById("lootRows");
 
+    lootRows.innerHTML = "";
 
     for (let i = 0; i < loot.length; i++)
     {
         totalValue += loot[i].value * loot[i].quantity;
     }
-
-    lootRows.innerHTML = "";
 
     for (let i = 0; i < loot.length; i++) {
 
@@ -86,12 +85,7 @@ function updateUI()
 
     lootRows.appendChild(row);
     
-
     }
-
-    const members = Number(partyMembers.value)
-
-
 
     if (Number.isinteger(members) && members >= 1)
     {
@@ -105,11 +99,11 @@ function updateUI()
 
     if (partyValid && loot.length > 0)
     {
-        splitButton.disabled = false 
+        splitButton.disabled = false;
     }
     else 
     {
-        splitButton.disabled = true
+        splitButton.disabled = true;
     }
     if (loot.length === 0 )
     {
@@ -121,7 +115,7 @@ function updateUI()
         noLootMessage.classList.add("hidden");
         listTotalRow.classList.remove("hidden");
     }
-    lootList.innerText = totalValue.toFixed(2);
+    TotalLoot.innerText = totalValue.toFixed(2);
     splitTotal.innerText = totalValue.toFixed(2);
     lootPerMember.innerText = perMember.toFixed(2);
 
@@ -152,36 +146,9 @@ function addLoot()
     validationMessage.innerHTML = "";
     lootName.value = "";
     lootNumber.value = "";
-    renderLoot();
     }
 }
 
-    
-
-function splitloot()
-{
-    const itemName = lootName.value;
-    
-
-    if (partyMembers.value === "" )
-    {
-        validationMessage.innerHTML = "you need to enter an item name";
-    }
-    else if (lootNumber.value === "" || isNaN(itemValue))
-    {
-        validationMessage.innerHTML = "you need to enter a valid number";
-    }
-    else if (itemValue < 0)
-    {
-        validationMessage.innerHTML = "must be a postive number";
-    }
-    else 
-    { 
-    loot.push({name: itemName, value: itemValue});
-    validationMessage.innerHTML = "";
-    lootName.value = "";
-    lootNumber.value = "";
-    renderLoot();
-    }
-};
 splitButton.addEventListener("click", updateUI);
+addLootButton.addEventListener("click", updateUI);
+partyMembers.addEventListener("click", updateUI);
