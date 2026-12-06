@@ -5,10 +5,18 @@
 
 body {
     color: black;
+    background-color: purple;
 }
 
 header {
     color: black;
+    padding: 1rem;
+}
+
+h1 {
+    font-family: 'Courier New', Courier, monospace;
+    color: goldenrod;
+    letter-spacing: 2px;
 }
 
 main {
@@ -17,6 +25,14 @@ main {
 
 .panel {
     color: black;
+    background-color: midnightblue;
+    border: 2px solid goldenrod;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.hidden {
+    display: none
 }
 
 @media (min-width: 768px) {
