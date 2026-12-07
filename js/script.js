@@ -10,17 +10,13 @@ const addLootButton = document.getElementById("addlootButton");
 
 const validationMessage = document.getElementById("validationMessage");
 
-const list = document.getElementById("list");
-
-const total = document.getElementById("TotalLoot");
-
 const splitButton = document.getElementById("splitButton");
 
 const noLootMessage = document.getElementById("noLootMessage");
 
 const listTotalRow = document.getElementById("listTotalRow");
 
-const splitResults = document.getElementById("splitResuts");
+const splitResults = document.getElementById("splitResults");
 
 const splitTotal = document.getElementById("splitTotal");
 
@@ -30,7 +26,11 @@ const splitMessage = document.getElementById("splitMessage");
 
 const lootQuantity = document.getElementById("lootQuantity");
 
-const lootROws = document.getElementById("lootRows");
+const lootRows = document.getElementById("lootRows");
+
+const totalLoot = document.getElementById("totalLoot");
+
+
 
 
 
@@ -87,14 +87,14 @@ function updateUI()
     
     }
 
-    if (Number.isinteger(members) && members >= 1)
+    if (Number.isInteger(members) && members >= 1)
     {
         partyValid = true;
     }
 
     if (partyValid && loot.length > 0)
     {
-        perMember = totalValue / memmbers;
+        perMember = totalValue / members;
     }
 
     if (partyValid && loot.length > 0)
@@ -115,7 +115,7 @@ function updateUI()
         noLootMessage.classList.add("hidden");
         listTotalRow.classList.remove("hidden");
     }
-    TotalLoot.innerText = totalValue.toFixed(2);
+    totalLoot.innerText = totalValue.toFixed(2);
     splitTotal.innerText = totalValue.toFixed(2);
     lootPerMember.innerText = perMember.toFixed(2);
 
@@ -127,6 +127,7 @@ function addLoot()
 {
     const itemName = lootName.value;
     const itemValue = Number(lootNumber.value);
+    const itemQuantity = Number.isInteger(lootQuantity.value);
 
     if (itemName === "" )
     {
@@ -142,13 +143,15 @@ function addLoot()
     }
     else 
     { 
-    loot.push({name: itemName, value: itemValue});
+    loot.push({name: itemName, value: itemValue, quantity: lootQuantity});
     validationMessage.innerHTML = "";
     lootName.value = "";
     lootNumber.value = "";
+    lootQuantity.value = "";
+    updateUI();
     }
 }
 
 splitButton.addEventListener("click", updateUI);
-addLootButton.addEventListener("click", updateUI);
-partyMembers.addEventListener("click", updateUI);
+addLootButton.addEventListener("click", addLoot);
+partyMembers.addEventListener("input", updateUI);

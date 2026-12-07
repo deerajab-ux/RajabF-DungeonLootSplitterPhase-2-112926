@@ -13,27 +13,28 @@
 
 <body>
     <header>
-        <h1>Dungeon Loot Splitter 2 </h1>
+        <h1>Dungeon Loot Splitter</h1>
     </header>
 
     <main>
         <section class="panel">
-            <h2>Party setup</h2>
-            <label for="partymembers">Number of party members: </label>
+            <h2>Party Setup</h2>
+            <label for="partymembers">Number of Party Members: </label>
             <input type="number" min="1" step="1" required id="partymembers" name="lootName">
         </section>
 
         <section class="panel">
-            <h2>Add loot</h2>
+            <h2>Add Loot</h2>
             <label for="LootName">Loot Name: </label>
             <input type="text" id="LootName" name="lootName"
                placeholder="enter loot name here" required>
-            <label for="lootValue">Loot Value</label>
-            <input type="number" min="0" step="0.01" id="lootValue" name="LootValue"
-                placeholder="enter loot Value here" required>
+            <label for="lootValue">Loot Value:</label>
+            <input type="number" min="0" step="0.01" id="lootValue"
+             name="LootValue" placeholder="enter loot Value here" required>
             <label for="Quantity"> Quantity: </label>
-            <input type="number" min="1" step="1">
-            <button type="button" id="addlootButton">add loot</button>
+            <input type="number" min="1" step="1" id="lootQuantity"
+            name="lootQuantity" placeholder="Enter item quantity" required>
+            <button type="button" id="addlootButton">Add Loot</button>
             <div id="validationMessage"></div>
         </section>
 
@@ -52,21 +53,22 @@
                 <div id="lootRows"></div>
             </div>
 
-            <div class="total-row" id="ListTotalRow">
+            <div class="total-row" id="listTotalRow">
                 Total Loot: $<span id="totalLoot">0.00</span>
             </div>
         </section>
 
 
         <section class="panel">
-            <h2>Split loot</h2>
-            <button type="button" id="SplitButton">Split Loot</button>
+            <h2>Split Loot</h2>
+            <button type="button" id="splitButton">Split Loot</button>
 
-            <div id="SplitButtonResults"></div>
-                <div> Total Loot: $<span id="totalLoot">0.00</span>
-                <div> Loot Per Party Member: $><span id="lootPermember">0.00</span>
+            <div id="splitResults"></div>
+                <div> Total Loot: $<span id="splitTotal">0.00</span></div>
+                <div> Loot Per Party Member: $><span id="lootPerMember">0.00</span></div>
             <div>
-            <div id="loot per party member"></div>
+
+            <div id="splitMessage"></div>
         </section>
 
         <section class="panel reflection">
