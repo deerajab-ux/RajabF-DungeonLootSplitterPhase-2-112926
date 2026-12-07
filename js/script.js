@@ -51,25 +51,25 @@ function updateUI()
     for (let i = 0; i < loot.length; i++) {
 
 
-    let row = document.createElement("div");
+    const row = document.createElement("div");
     row.className = "loot-row";
 
-    let nameCell = document.createElement("div");
+    const nameCell = document.createElement("div");
     nameCell.className = "loot-cell";
     nameCell.innerText = loot[i].name;
 
-    let valueCell = document.createElement("div");
+    const valueCell = document.createElement("div");
     valueCell.className = "loot-cell";
     valueCell.innerText = loot[i].value.toFixed(2);
 
-    let quantityCell = document.createElement("div");
+    const quantityCell = document.createElement("div");
     quantityCell.className = "loot-cell";
     quantityCell.innerText = loot[i].quantity;
 
-    let actionCell = document.createElement("div");
+    const actionCell = document.createElement("div");
     actionCell.className = "loot-cell loot-actions";
 
-    let removeBtn = document.createElement("button");
+    const removeBtn = document.createElement("button");
     removeBtn.innerText = "Remove";
     removeBtn.addEventListener("click", function () {
         removeLoot(i);
@@ -104,7 +104,8 @@ function updateUI()
     {
         splitButton.disabled = true;
     }
-    if (loot.length === 0 )
+
+    if (loot.length === 0)
     {
         noLootMessage.classList.remove("hidden");
         listTotalRow.classList.add("hidden");
@@ -130,9 +131,9 @@ function updateUI()
 
 }
 
-function removeLoot(items)
+function removeLoot(index)
 {
-    loot.spice(items,1);
+    loot.splice(index,1);
     updateUI();
 }
 
@@ -154,7 +155,7 @@ function addLoot()
     {
         validationMessage.innerHTML = "must be a positive number";
     }
-    else if (itemQuantity < 0)
+    else if (lootQuantity.value === "" || !Number.isInteger(itemQuantity) || itemQuantity < 1)
     {
         validationMessage.innerHTML = "Quantity must be a valid positive number";
     }
