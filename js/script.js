@@ -40,7 +40,6 @@ function updateUI()
     let partyValid = false; 
     let totalValue = 0;
     let perMember = 0;
-    let lootRows = document.getElementById("lootRows");
 
     lootRows.innerHTML = "";
 
@@ -115,6 +114,14 @@ function updateUI()
         noLootMessage.classList.add("hidden");
         listTotalRow.classList.remove("hidden");
     }
+    if (partyValid && loot.length > 0)
+    {
+        splitResults.classList.remove("hidden");
+    }
+    else 
+    {
+        splitResults.classList.add("hidden");
+    }
     totalLoot.innerText = totalValue.toFixed(2);
     splitTotal.innerText = totalValue.toFixed(2);
     lootPerMember.innerText = perMember.toFixed(2);
@@ -123,27 +130,37 @@ function updateUI()
 
 }
 
+function removeLoot(items)
+{
+    loot.spice(items,1);
+    updateUI();
+}
+
 function addLoot()
 {
     const itemName = lootName.value;
     const itemValue = Number(lootNumber.value);
-    const itemQuantity = Number.isInteger(lootQuantity.value);
+    const itemQuantity = Number(lootQuantity.value);
 
     if (itemName === "" )
     {
         validationMessage.innerHTML = "you need to enter an item name";
     }
-    else if (lootNumber.value === "" || isNaN(itemValue))
+    else if (lootNumber.value === "" || !Number.isFinite(itemValue))
     {
         validationMessage.innerHTML = "you need to enter a valid number";
     }
     else if (itemValue < 0)
     {
-        validationMessage.innerHTML = "must be a postive number";
+        validationMessage.innerHTML = "must be a positive number";
+    }
+    else if (itemQuantity < 0)
+    {
+        validationMessage.innerHTML = "Quantity must be a valid positive number";
     }
     else 
     { 
-    loot.push({name: itemName, value: itemValue, quantity: lootQuantity});
+    loot.push({name: itemName, value: itemValue, quantity: itemQuantity});
     validationMessage.innerHTML = "";
     lootName.value = "";
     lootNumber.value = "";
@@ -155,3 +172,5 @@ function addLoot()
 splitButton.addEventListener("click", updateUI);
 addLootButton.addEventListener("click", addLoot);
 partyMembers.addEventListener("input", updateUI);
+
+updateUI();
