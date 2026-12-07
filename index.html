@@ -73,6 +73,12 @@
 
         <section class="panel reflection">
             <h2>Logic Explanation</h2>
+            <h3>from version 1, dungeon loot splitter 2 is updated to keep track the loot but now accounts for party members, quantity, and removing items.
+                what does updateUI serve? the main funciton of updateUI is to combine render and split loot into one to read and rebuild everything each time something is added in loot.
+                from order updateUI will calculate the total, render the loot, split the loot, enable or disbale the split option, and show or hide sections that are not yet available.
+                where do the other funcitons come into play? addloot will ask if what the user typed is valid to add into the loot pool. removeloot allows the user to remove an option from the display of lootlist then calls updateUI.
+
+            </h3>
         </section>
     </main>
 

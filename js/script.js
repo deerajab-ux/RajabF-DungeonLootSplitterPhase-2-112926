@@ -1,3 +1,4 @@
+//array and getelement from html 
 const loot = [];
 
 const partyMembers = document.getElementById("partymembers");
@@ -31,9 +32,8 @@ const lootRows = document.getElementById("lootRows");
 const totalLoot = document.getElementById("totalLoot");
 
 
-
-
-
+// updateUI now takes the job of render, calculating, and splitting the loot or lists.
+// it also aks if the user has permission to split or hide sections that not yet availabel to the user
 function updateUI()
 {
     const members = Number(partyMembers.value);
@@ -130,13 +130,13 @@ function updateUI()
 
 
 }
-
+//removeloot() allows the user to choose an added loot to remove 
 function removeLoot(index)
 {
     loot.splice(index,1);
     updateUI();
 }
-
+//addloot() still hosts the same as phase 1, asking if the user can be allowed to enter soemthing as a loot 
 function addLoot()
 {
     const itemName = lootName.value;
@@ -170,6 +170,7 @@ function addLoot()
     }
 }
 
+//updates the page if the event happens, in this case if the loot is added split or another party memebr is added
 splitButton.addEventListener("click", updateUI);
 addLootButton.addEventListener("click", addLoot);
 partyMembers.addEventListener("input", updateUI);
