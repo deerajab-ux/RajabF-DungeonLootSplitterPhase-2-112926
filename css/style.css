@@ -4,18 +4,18 @@
 }
 
 body {
-    color: black;
-    background-color: purple;
+    color: #F02167; 
+    background-color: #7e7eff;
 }
 
 header {
-    color: black;
+    color: #871080;
     padding: 1rem;
 }
 
 h1 {
     font-family: 'Courier New', Courier, monospace;
-    color: goldenrod;
+    color: #ffbf6d;
     letter-spacing: 2px;
 }
 
@@ -25,8 +25,8 @@ main {
 
 .panel {
     color: black;
-    background-color: midnightblue;
-    border: 2px solid goldenrod;
+    background-color: #94278d;
+    border: 2px solid #ffbf6d;
     border-radius: 8px;
     padding: 1rem;
 }
