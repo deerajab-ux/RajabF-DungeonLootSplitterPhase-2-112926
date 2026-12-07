@@ -21,6 +21,8 @@ h1 {
 
 main {
     color: black;
+    display: grid;
+    gap: 1rem;
 }
 
 .panel {
@@ -32,7 +34,29 @@ main {
 }
 
 .hidden {
-    display: none
+    display: none;
+}
+
+#lootRows {
+    display: contents;
+}
+
+.loot-table {
+    display: grid; 
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    gap: 0.5rem; align-items: center;
+}
+
+.loot-row {
+    display: contents;
+}
+
+.loot-header {
+    padding: 1rem;
+}
+
+.loot-cell {
+    padding: 1rem;
 }
 
 @media (min-width: 768px) {
